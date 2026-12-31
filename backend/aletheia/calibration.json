@@ -1,0 +1,85 @@
+{
+  "voice": {
+    "weights": {
+      "spectral": 0.1583,
+      "codec": 0.8417
+    },
+    "signal_at": 0.756,
+    "clear_at": -0.326,
+    "held_out": [
+      {
+        "set": "In-the-Wild, English",
+        "genuine": 130,
+        "fake": 151,
+        "caught": 148,
+        "missed": 3,
+        "false_alarms": 2,
+        "undecided": 2,
+        "not_examined": 0,
+        "auc": 0.9983
+      },
+      {
+        "set": "ASVspoof 2021 DF, re-compressed",
+        "genuine": 16,
+        "fake": 141,
+        "caught": 134,
+        "missed": 0,
+        "false_alarms": 1,
+        "undecided": 10,
+        "not_examined": 0,
+        "auc": 0.9902
+      },
+      {
+        "set": "ArAD, Arabic",
+        "genuine": 201,
+        "fake": 199,
+        "caught": 130,
+        "missed": 6,
+        "false_alarms": 1,
+        "undecided": 81,
+        "not_examined": 0,
+        "auc": 0.989
+      }
+    ],
+    "basis": "Decision points chosen on In-the-Wild, English (319), ASVspoof 2021 DF, re-compressed (125), ArAD, Arabic (400) labelled samples: at most 1% of genuine samples in any set above the upper point, at most 5% of fakes in any set below the lower one. Scores between the two points are inconclusive. Sets with no speaker or source names were split by file, so the same person may appear in both halves.",
+    "date": "2026-12-31"
+  },
+  "synthetic": {
+    "signal_at": 0.485,
+    "clear_at": -0.618,
+    "held_out": [
+      {
+        "set": "Photographs and generated images",
+        "genuine": 151,
+        "fake": 143,
+        "caught": 98,
+        "missed": 5,
+        "false_alarms": 2,
+        "undecided": 47,
+        "not_examined": 12,
+        "auc": 0.9943
+      }
+    ],
+    "basis": "Decision points chosen on Photographs and generated images (285) labelled samples: at most 1% of genuine samples in any set above the upper point, at most 5% of fakes in any set below the lower one. Scores between the two points are inconclusive. Sets with no speaker or source names were split by file, so the same person may appear in both halves.",
+    "date": "2026-12-31"
+  },
+  "face": {
+    "signal_at": 1.512,
+    "clear_at": -0.42,
+    "held_out": [
+      {
+        "set": "Actor videos and face swaps",
+        "genuine": 13,
+        "fake": 9,
+        "caught": 7,
+        "missed": 0,
+        "false_alarms": 0,
+        "undecided": 7,
+        "not_examined": 0,
+        "auc": 0.9744
+      }
+    ],
+    "basis": "Decision points chosen on Actor videos and face swaps (68) labelled samples: at most 1% of genuine samples in any set above the upper point, at most 5% of fakes in any set below the lower one. Scores between the two points are inconclusive. A face swap joins two people. Samples were split by the first person named in the file, so the second may appear in both halves.",
+    "date": "2026-12-31"
+  }
+}

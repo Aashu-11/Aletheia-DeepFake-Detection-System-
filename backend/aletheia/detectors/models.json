@@ -1,0 +1,119 @@
+{
+  "face_manipulation": {
+    "name": "GenD CLIP ViT-L/14",
+    "version": "FF++",
+    "source": "https://huggingface.co/HoopitAI/video-deepfake-detection-GenD_CLIP_L_14_FF",
+    "revision": "8d227ed2ef40f8014dbac19aed9dbf7892ee1a7a",
+    "licence": "MIT",
+    "trained_on": "CLIP ViT-L/14 tuned on FaceForensics++ face swaps and re-enactments.",
+    "base_url": "https://huggingface.co/HoopitAI/video-deepfake-detection-GenD_CLIP_L_14_FF/resolve/8d227ed2ef40f8014dbac19aed9dbf7892ee1a7a",
+    "files": {
+      "model.safetensors": "ff433972982954d15a16654b61fa2752ce221f3ea213c69504398264d38c49ee"
+    },
+    "limitations": [
+      "Fully generated faces and videos are outside its training data."
+    ]
+  },
+  "face_locator": {
+    "name": "YuNet",
+    "version": "2023mar",
+    "source": "https://huggingface.co/opencv/face_detection_yunet",
+    "revision": "3cc26e7f1014a5ee5d74a42acee58bafc9d0a310",
+    "licence": "MIT",
+    "trained_on": "Finds faces and five landmarks. Trained on WIDER FACE.",
+    "base_url": "https://huggingface.co/opencv/face_detection_yunet/resolve/3cc26e7f1014a5ee5d74a42acee58bafc9d0a310",
+    "files": {
+      "face_detection_yunet_2023mar.onnx": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+    },
+    "limitations": [
+      "Side-on, covered and very small faces can be missed."
+    ]
+  },
+  "synthetic_image": {
+    "name": "Community Forensics frontier detector",
+    "version": "2026-08",
+    "source": "https://huggingface.co/Thermostatic/community-forensics-frontier-detector-2026-08",
+    "revision": "16db135220b318d811b207db576d90368980b595",
+    "licence": "MIT",
+    "trained_on": "ViT-S/16 based on the Community Forensics detector, further tuned by its author on recent image generators.",
+    "base_url": "https://huggingface.co/Thermostatic/community-forensics-frontier-detector-2026-08/resolve/16db135220b318d811b207db576d90368980b595",
+    "files": {
+      "model.safetensors": "2f445aecc310caee9b55d3ae0aeebc404a32d72e5836e30523ce0a9a1720cd47"
+    },
+    "limitations": []
+  },
+  "voice_spectral": {
+    "name": "Ishiki-Deepfake-0.5 Compact",
+    "version": "0.5",
+    "source": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/Ishiki-Deepfake-0.5-Compact",
+    "revision": "657c912e54298250e71781c96e9dfd869976956b",
+    "licence": "MIT",
+    "trained_on": "wav2vec2 XLS-R with an AASIST back end. Per its authors, fitted on ASVspoof 2019, ASVspoof 5, DFADD, MLAAD and DiffSSD samples. Its card lists English, Chinese, German, French and Spanish, not Arabic.",
+    "base_url": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/Ishiki-Deepfake-0.5-Compact/resolve/657c912e54298250e71781c96e9dfd869976956b",
+    "files": {
+      "model.safetensors": "842bec5f849c44709c1937be8b89b243722adbd45409a7246424b44a0db6ece6",
+      "config.json": "647affb7ef7a0818a9e330a278824d6f02b5eb5dc2b1bfdfd70785a379c6f74c"
+    },
+    "limitations": [
+      "Arabic was not a listed training language."
+    ]
+  },
+  "voice_codec": {
+    "name": "voice-deepfake-guard-base",
+    "version": "f5ebc38",
+    "source": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base",
+    "revision": "f5ebc38338dd6829f648e60e8910379d7fd602bf",
+    "licence": "Apache-2.0",
+    "trained_on": "wav2vec2 XLS-R 300M. Per its authors, trained on ASVspoof 5, CD-ADD, CVoiceFake, AMI, MInDS-14, LibriSpeech and their own codec set, in English and Chinese.",
+    "base_url": "https://huggingface.co/Tamarillo/voice-deepfake-guard-base/resolve/f5ebc38338dd6829f648e60e8910379d7fd602bf",
+    "files": {
+      "model.safetensors": "0612e8207e1bc40458c8f56ffa91c76b7300481f99eece6559fc1a57eaf94dd2",
+      "config.json": "127d4a3cfa82d90a2d14fc59bdefcc887d7619da9f37f7bfb0ee6e551876ed83"
+    },
+    "limitations": [
+      "Its authors report that it finds fewer than half of commercial text-to-speech clips at its own default setting.",
+      "Arabic was not a training language."
+    ]
+  },
+  "whisper": {
+    "name": "Whisper large-v3-turbo",
+    "version": "CTranslate2",
+    "source": "https://huggingface.co/deepdml/faster-whisper-large-v3-turbo-ct2",
+    "revision": "4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
+    "licence": "MIT",
+    "trained_on": "OpenAI's multilingual speech recognition model. Supports Arabic and English.",
+    "base_url": "https://huggingface.co/deepdml/faster-whisper-large-v3-turbo-ct2/resolve/4df90f75321148c3a29a9e2351b7ddf8f5b115a8",
+    "files": {
+      "config.json": "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e",
+      "model.bin": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+      "preprocessor_config.json": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+      "tokenizer.json": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+      "vocabulary.json": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1"
+    },
+    "limitations": [
+      "May invent words in noise or silence."
+    ]
+  },
+  "ocr": {
+    "name": "PP-OCRv5 mobile, Latin and Arabic",
+    "version": "RapidOCR 3.10.0",
+    "source": "https://www.modelscope.cn/models/RapidAI/RapidOCR",
+    "revision": "v3.10.0",
+    "licence": "Apache-2.0",
+    "trained_on": "PaddleOCR text detection and recognition models, converted to ONNX by RapidOCR.",
+    "base_url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx",
+    "files": {
+      "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+      "cls.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+      "latin_rec.onnx": "b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a",
+      "arabic_rec.onnx": "c1192e632d0baa9146ae5b756a0e635e3dc63c1733737ebfd1629e87144e9295"
+    },
+    "remote": {
+      "det.onnx": "PP-OCRv5/det/ch_PP-OCRv5_det_mobile.onnx",
+      "cls.onnx": "PP-OCRv4/cls/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "latin_rec.onnx": "PP-OCRv5/rec/latin_PP-OCRv5_rec_mobile.onnx",
+      "arabic_rec.onnx": "PP-OCRv5/rec/arabic_PP-OCRv5_rec_mobile.onnx"
+    },
+    "limitations": []
+  }
+}

@@ -1,0 +1,40 @@
+[project]
+name = "aletheia"
+version = "1.0.0"
+description = "Deepfake investigation workspace: evidence intake, detection, review and reporting"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115", "uvicorn[standard]>=0.32", "python-multipart>=0.0.12", "sqlalchemy>=2.0.36",
+  "pydantic>=2.9", "pydantic-settings>=2.6", "argon2-cffi>=23.1", "httpx>=0.27",
+  "torch>=2.6", "torchvision>=0.21", "transformers>=5.4", "safetensors>=0.4", "huggingface-hub>=0.30",
+  "numpy>=1.26", "scipy>=1.13", "soundfile>=0.12", "soxr>=0.5",
+  "opencv-python-headless>=4.10", "pillow>=11", "pillow-heif>=0.20", "imageio-ffmpeg>=0.5",
+  "av>=13", "av>=13", "faster-whisper>=1.1", "rapidocr>=3.0", "onnxruntime>=1.20",
+  "c2pa-python>=0.10", "exifread>=3.0", "reportlab>=4.2", "arabic-reshaper>=3.0", "python-bidi>=0.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pyarrow>=18",
+    "scikit-learn>=1.5",
+    "pypdf>=7.4.2",
+    "soundfile>=0.14.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["models: needs downloaded model weights"]

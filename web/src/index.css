@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/readex-pro';
+@import '@fontsource/ibm-plex-mono/400.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --ground: #e9efee;
+  --panel: #ffffff;
+  --sunken: #f3f7f6;
+  --ink: #10262b;
+  --soft: #4b6067;
+  --line: #cfdad8;
+  --sign: #0c4350;
+  --sign-deep: #08313b;
+  --sign-tint: #dcebec;
+  --signal: #86186a;
+  --signal-tint: #f8e7f3;
+  --unsure: #7a4d00;
+  --unsure-tint: #fbefd2;
+  --settled: #17613f;
+  --settled-tint: #def1e6;
+  --alarm: #a3231b;
+
+  --background: var(--panel);
+  --foreground: var(--ink);
+  --card: var(--panel);
+  --card-foreground: var(--ink);
+  --popover: var(--panel);
+  --popover-foreground: var(--ink);
+  --primary: var(--sign);
+  --primary-foreground: #ffffff;
+  --secondary: var(--sign-tint);
+  --secondary-foreground: var(--sign-deep);
+  --muted: var(--sunken);
+  --muted-foreground: var(--soft);
+  --accent: var(--sign-tint);
+  --accent-foreground: var(--sign-deep);
+  --destructive: var(--alarm);
+  --border: var(--line);
+  --input: #a9bbb9;
+  --ring: #1c7f92;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: 'Readex Pro Variable', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, monospace;
+  --color-ground: var(--ground);
+  --color-panel: var(--panel);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-sign: var(--sign);
+  --color-sign-deep: var(--sign-deep);
+  --color-sign-tint: var(--sign-tint);
+  --color-signal: var(--signal);
+  --color-signal-tint: var(--signal-tint);
+  --color-unsure: var(--unsure);
+  --color-unsure-tint: var(--unsure-tint);
+  --color-settled: var(--settled);
+  --color-settled-tint: var(--settled-tint);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.55;
+  --text-sm: 0.8438rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.25;
+}
+
+@layer base {
+  * { border-color: var(--line); scrollbar-width: thin; scrollbar-color: #9db1ae transparent; }
+  html { background: var(--ground); }
+  body { color: var(--ink); font-family: var(--font-sans); font-size: var(--text-base); line-height: 1.6; font-variant-numeric: tabular-nums; caret-color: var(--sign); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: #b9dce1; color: var(--sign-deep); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  button:not(:disabled), [role='button'] { cursor: pointer; }
+  a { text-underline-offset: 3px; }
+}
+
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, #b7c5c3 0 1px, transparent 1px 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
