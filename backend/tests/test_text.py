@@ -1,5 +1,6 @@
 """Details pulled from Arabic and English messages, and how files are compared."""
 from aletheia import facts
+from aletheia.checks.ocr import _around, _join, _order
 from aletheia.entities import extract, iban_ok
 
 
@@ -46,3 +47,23 @@ def test_one_difference_is_stated_once_for_all_files():
 def test_same_account_is_matched_across_files():
     found = facts.compare([_source("E1", "to AE07 0331 2345 6789 0123 456"), _source("E2", "حوّل إلى AE070331234567890123456")])
     assert "Bank account" in found[0]["title"]
+
+
+def _words(*placed):
+    return _join(_order([([x, 0, x + 10 * len(word), 20], word, 0.9) for x, word in placed]))[0]
+
+
+def test_account_read_word_by_word_from_a_picture_is_found():
+    text = _words((0, "AE07"), (48, "0331"), (96, "2345"), (144, "6789"), (192, "0123"), (240, "456"))
+    assert values(text, "iban") == ["AE070331234567890123456"]
+
+
+def test_separate_columns_are_not_joined_into_one_account():
+    text = _words((0, "AE070331234567890123456"), (400, "4500"))
+    assert values(text, "iban") == ["AE070331234567890123456"]
+
+
+def test_the_box_covers_every_word_of_an_amount():
+    text, lines = _join(_order([([0, 0, 40, 20], "AED", 0.9), ([46, 0, 130, 20], "45,000.00", 0.9), ([0, 40, 60, 60], "Completed", 0.9)]))
+    amount = next(e for e in extract(text) if e["type"] == "amount")
+    assert _around(lines, amount["start"], amount["end"]) == [0, 0, 130, 20]

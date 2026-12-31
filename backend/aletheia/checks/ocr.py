@@ -66,6 +66,28 @@ def _order(rows):
     return [sorted(items, key=lambda r: r[0][0], reverse=direction(" ".join(i[1] for i in items)) == "rtl") for _, items in lines]
 
 
+def _join(ordered):
+    """Words on a line get one space. Two spaces mark a gap wider than the line is tall, so columns stay apart."""
+    text, lines = "", []
+    for items in ordered:
+        text += "\n" if text else ""
+        last = None
+        for box, content, score in items:
+            if last:
+                text += "  " if max(box[0] - last[2], last[0] - box[2]) > box[3] - box[1] else " "
+            start = len(text)
+            text += content
+            lines.append({"text": content, "box": box, "score": round(score, 3), "char_start": start, "char_end": len(text)})
+            last = box
+    return text, lines
+
+
+def _around(lines: list[dict], start: int, end: int) -> list[int] | None:
+    """The box that covers every word of a quoted detail."""
+    boxes = [l["box"] for l in lines if l["char_start"] < end and l["char_end"] > start]
+    return [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)] if boxes else None
+
+
 def run(ctx: Context) -> CheckResult:
     with Image.open(ctx.path) as picture:
         image = np.asarray(ImageOps.exif_transpose(picture).convert("RGB"))
@@ -74,18 +96,10 @@ def run(ctx: Context) -> CheckResult:
     rows = _choose(latin, _read("arabic", image))
     if not rows:
         return CheckResult(status="not_applicable", summary="No readable text was found in this image.", limitations=LIMITATIONS)
-    text, lines = "", []
-    for items in _order(rows):
-        text += "\n" if text else ""
-        for box, content, score in items:
-            text += "  " if text and not text.endswith("\n") else ""
-            start = len(text)
-            text += content
-            lines.append({"text": content, "box": box, "score": round(score, 3), "char_start": start, "char_end": len(text)})
+    text, lines = _join(_order(rows))
     refs, entities = entity_refs(text)
     for ref in refs:
-        line = next((l for l in lines if l["char_start"] <= ref.char_start < l["char_end"]), None)
-        ref.box = line["box"] if line else None
+        ref.box = _around(lines, ref.char_start, ref.char_end)
     unsure = sum(l["score"] < 0.8 for l in lines)
     warnings = [f"{unsure} of {len(lines)} text areas were hard to read. Check them against the image."] if unsure else []
     return CheckResult(interpretation="informational", summary=counted(entities), scope=f"{len(lines)} text areas", refs=refs, limitations=LIMITATIONS, warnings=warnings,

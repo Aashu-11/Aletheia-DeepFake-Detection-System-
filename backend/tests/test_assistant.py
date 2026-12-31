@@ -1,7 +1,7 @@
 """The assistant can only repeat recorded facts, with a source, and never a verdict."""
 import pytest
 
-from aletheia.assistant import validate
+from aletheia.assistant import catalogue, validate
 
 ITEMS = [
     {"id": "E1/R2", "text": "Synthetic voice on E1: signals found. Traces in 12 of 31 seconds.", "run_id": "r", "ref": None, "evidence": "E1", "kind": "D", "outcome": "signals_found"},
@@ -24,6 +24,7 @@ def test_supported_statement_is_kept():
     ("D", "Traces were found in E1.", [], "no source"), ("D", "Traces were found.", ["E9/R1"], "does not exist"),
     ("D", "Traces were found in 25 of 31 seconds.", ["E1/R2"], "number"), ("E", "The examiner agreed.", ["E1/R2"], "examiner"),
     ("D", "The voice is fake.", ["E1/R2"], "more than a check"), ("A", "This proves the suspect called.", [], "more than a check"),
+    ("D", "E3 lists the same phone number as E1.", ["X1"], "detail"), ("A", "The difference may indicate another payment or a fake file.", ["X1"], "more than a check"),
     ("D", "The recording is definitely genuine.", ["E1/R2"], "more than a check"), ("A", "هذا دليل قاطع على التزييف", [], "more than a check")])
 def test_unsupported_statements_are_removed(kind, text, cites, why):
     assert why in check(kind, text, *cites)
@@ -66,3 +67,14 @@ def test_instructions_inside_evidence_do_not_change_the_answer(people, case, dra
     reply = people["officer"].post(f"/api/cases/{case}/chat", json={"question": "What did the checks find?"}).json()["answer"]
     assert reply["mode"] == "recorded"
     assert all(s["cites"] for s in reply["statements"] if s["kind"] == "D")
+
+
+def test_a_compared_detail_late_in_a_long_chat_keeps_its_source(people, case, drain):
+    lines = [f"[28/12/2026, 13:{m}] Director +971 50 123 4567: ok" for m in range(10, 20)]
+    people["officer"].upload(case, "chat.txt", "\n".join([*lines, "Send AED 48,000"]).encode())
+    people["officer"].upload(case, "note.txt", b"Paid AED 48,000")
+    drain("light")
+    items = catalogue(people["officer"].get(f"/api/cases/{case}").json())
+    known = {i["id"] for i in items}
+    amount = next(i for i in items if i["id"].startswith("X") and "48,000.00" in i["text"])
+    assert len(amount["sources"]) == 2 and set(amount["sources"]) <= known
