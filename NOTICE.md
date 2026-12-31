@@ -40,6 +40,10 @@ The files outside `backend/` and `web/` belong to the first version of this proj
 | `Image Deepfake Detector/isplutils/`, `blazeface/`, `architectures/` | [polimi-ispl/icpr2020dfdc](https://github.com/polimi-ispl/icpr2020dfdc) | GPL-3.0 |
 | `Text DeepFake Detector/`, `svm_model.joblib` | Not recorded | Not known |
 
+## Pictures in the documentation
+
+The pictures in `docs/images/` are screenshots of the application. The demo voice note is a Windows computer voice, and the receipt, chat, names and case details are invented. `face.webp` shows a clip from angads24/deepfake-video, listed below, with every face blurred.
+
 ## Test samples
 
 No test samples are stored here. The figures in the README were measured on small random samples of In-the-Wild, ASVspoof 2021 DF, ArAD, [ai-generated-image-detection-benchmark](https://huggingface.co/datasets/emiliiia/ai-generated-image-detection-benchmark), and [angads24/deepfake-video](https://huggingface.co/datasets/angads24/deepfake-video) (CC BY-SA 4.0 as stated there).
