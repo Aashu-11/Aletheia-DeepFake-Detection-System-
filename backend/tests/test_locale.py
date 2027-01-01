@@ -94,3 +94,12 @@ def test_measurement_notes_and_sample_names_are_translated():
         note = locale.arabic(entry["basis"])
         assert note != entry["basis"] and not any(name in note for name in locale.SETS)
         assert all(h["set"] in locale.SETS for h in entry["held_out"])
+
+
+def test_every_release_blocker_has_arabic():
+    from aletheia import views
+    runs = [{"check": check, "status": status, "needs": needs, "id": "r"} for check in locale.CHECKS["en"]
+            for status, needs in (("running", None), ("completed", "review"), ("failed", "reason"))]
+    texts = [b["text"] for b in views.blockers({"evidence": []})] + [b["text"] for b in views.blockers({"evidence": [{"label": "E1", "runs": runs}]})] + ["Record the overall opinion."]
+    assert len(texts) > 20
+    assert not [t for t in texts if locale.arabic(t) == t]

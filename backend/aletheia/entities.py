@@ -12,7 +12,7 @@ _CUR = "|".join(sorted((re.escape(c) for c in CURRENCY), key=len, reverse=True))
 _SCALE = "|".join(sorted(SCALES, key=len, reverse=True))
 _NUM = r"\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?"
 PATTERNS = {
-    "amount": re.compile(rf"(?<![\w.,])(?:(?P<c1>{_CUR})\s*(?P<n1>{_NUM})(?:\s*(?P<s1>{_SCALE})\b)?|(?P<n2>{_NUM})\s*(?P<s2>{_SCALE})?\s*(?P<c2>{_CUR}))(?!\w)", re.I),
+    "amount": re.compile(rf"(?<!\w)(?<!\d[.,])(?:(?P<c1>{_CUR})\s*(?P<n1>{_NUM})(?:\s*(?P<s1>{_SCALE})\b)?|(?P<n2>{_NUM})\s*(?P<s2>{_SCALE})?\s*(?P<c2>{_CUR}))(?!\w)", re.I),
     "iban": re.compile(r"\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){3,7}(?:[ ]?[A-Z0-9]{1,3})?\b"),
     "phone": re.compile(r"(?<![\w+])(?:\+|00)\d{1,3}[\s-]?\d{1,3}(?:[\s-]?\d{2,4}){2,3}(?!\d)|(?<!\d)05\d[\s-]?\d{3}[\s-]?\d{4}(?!\d)"),
     "email": re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b"),

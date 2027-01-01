@@ -48,6 +48,8 @@ def run(ctx: Context) -> CheckResult:
     warnings = [f"{unsure} of {len(rows)} passages were hard to hear. Check them first."] if unsure else []
     if info.language_probability < 0.6:
         warnings.append("The language could not be identified with confidence.")
+    if info.language not in ("ar", "en"):
+        warnings.append("The speech was not recognised as Arabic or English, so this transcript may be wrong.")
     refs += [Ref(id=f"L{i}", type="time_range", label=span(r["start_s"], r["end_s"]), start_s=r["start_s"], end_s=r["end_s"], text=r["text"][:300]) for i, r in enumerate(rows[:200], 1)]
     return CheckResult(interpretation="informational", summary=counted(entities), scope=f"{duration:.1f} s of sound", refs=refs, limitations=LIMITATIONS, warnings=warnings,
                        data={"text": text, "direction": direction(text), "language": info.language, "language_probability": round(info.language_probability, 3), "segments": rows, "entities": entities})

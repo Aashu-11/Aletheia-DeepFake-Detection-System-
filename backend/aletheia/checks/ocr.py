@@ -19,11 +19,13 @@ LIMITATIONS = [
 
 @lru_cache
 def _engine(script: str):
-    from rapidocr import RapidOCR
+    from rapidocr import LangRec, RapidOCR
     spec = verify("ocr")
     files = {"latin": "latin_rec.onnx", "arabic": "arabic_rec.onnx"}
     params = {"Global.log_level": "error", "Det.model_path": str(spec.path("det.onnx")), "Cls.model_path": str(spec.path("cls.onnx")),
               "Rec.model_path": str(spec.path(files[script]))}
+    if script == "arabic":
+        params["Rec.lang_type"] = LangRec.ARABIC  # without this, right-to-left text comes out letter-reversed
     return RapidOCR(params=params)
 
 
@@ -43,13 +45,47 @@ def _same(a, b) -> bool:
     return inter > 0.5 * min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))
 
 
+NUMBER = re.compile(r"\d(?:[\d.,/\u060c\u066b\u066c]*[\d\u060c])?")
+
+
+def _digits(text: str) -> str:
+    return re.sub(r"\D", "", text)
+
+
+def _within(short: str, long: str) -> bool:
+    """True when short is long with some characters missing and the same start."""
+    rest = iter(long)
+    return bool(short) and short[0] == long[0] and len(long) > len(short) and all(c in rest for c in short)
+
+
+def _restore_numbers(arabic: str, latin: str) -> str:
+    """The Arabic reader can drop digits ("45,000" read as "45"). Take the fuller number from the other reading of the same line."""
+    spare = NUMBER.findall(latin)
+
+    def fuller(match):
+        for candidate in spare:
+            if _within(_digits(match[0]), _digits(candidate)):
+                spare.remove(candidate)
+                return candidate
+        return match[0]
+
+    return NUMBER.sub(fuller, arabic)
+
+
 def _choose(latin, arabic):
-    """Both readers see the same boxes; keep the Arabic reading only where it is mostly Arabic letters."""
+    """Both readers see the same boxes; keep the Arabic reading where it is mostly Arabic letters, or labels a number both agree on."""
     chosen = []
     for box, text, score in latin:
         other = next((r for r in arabic if _same(box, r[0])), None)
         letters = re.findall(r"[\u0600-\u06FF]", other[1]) if other else []
-        chosen.append(other if other and len(letters) >= max(2, 0.4 * len(other[1].replace(" ", ""))) and other[2] > 0.5 else (box, text, score))
+        use = False
+        if other and other[2] > 0.5:
+            mostly = len(letters) >= max(2, 0.4 * len(other[1].replace(" ", "")))
+            labelled = len(letters) >= 3 and other[2] > 0.8 and _digits(other[1]) == _digits(text) != ""
+            use = mostly or labelled
+        if use and score > 0.8:
+            other = (other[0], _restore_numbers(other[1], text), other[2])
+        chosen.append(other if use else (box, text, score))
     chosen += [r for r in arabic if not any(_same(r[0], l[0]) for l in latin)]
     return [r for r in chosen if r[1] and r[2] >= 0.5]
 

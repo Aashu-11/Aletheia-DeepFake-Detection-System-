@@ -27,7 +27,7 @@ export function Across({ kase, onOpen }: { kase: Case; onOpen: () => void }) {
           <li key={i} className="grid grid-cols-[auto_1fr] gap-3 px-4 py-4">
             {f.type === 'match' ? <Equal className="mt-1 size-4 text-sign" aria-label={t('Match', 'تطابق')} /> : <GitCompareArrows className="mt-1 size-4 text-unsure" aria-label={t('Difference', 'اختلاف')} />}
             <div className="grid gap-2">
-              <div><p className="font-medium" dir="auto">{f.title}</p><p className="text-sm text-soft" dir="auto">{f.detail}</p></div>
+              <div><p className="font-medium">{f.title}</p><p className="text-sm text-soft">{f.detail}</p></div>
               <div className="flex flex-wrap gap-1.5">{f.citations.map((c) => { const at = locate(kase, c.run, c.ref); return <Plate key={c.evidence + c.ref} file={c.evidence} place={c.text} onClick={at ? () => { open(at.evidence.id, at.run.id, at.ref); onOpen() } : undefined} title={at?.ref ? placeOf(at.ref) : undefined} /> })}</div>
             </div>
           </li>

@@ -78,3 +78,21 @@ def test_a_compared_detail_late_in_a_long_chat_keeps_its_source(people, case, dr
     known = {i["id"] for i in items}
     amount = next(i for i in items if i["id"].startswith("X") and "48,000.00" in i["text"])
     assert len(amount["sources"]) == 2 and set(amount["sources"]) <= known
+
+
+@pytest.mark.parametrize("text", [
+    "E1 shows traces across the recording, indicating it is likely fake.", "The voice is probably fake.", "This appears to be a deepfake.", "E1 is most likely genuine.",
+    "The picture seems manipulated.", "The recording is synthetic.", "It looks authentic.", "This is possibly a forged receipt.", "E1 is likely fake, not genuine.",
+    "The face was probably AI-generated.", "E1 is a deepfake.", "من المحتمل أن الصوت مزيف.", "يبدو أن الفيديو حقيقي.", "التسجيل مزيف على الأرجح.",
+    "الملف E1 مزيّف.", "الصورة مفبركة.", "هذا التسجيل على الأرجح حقيقي.", "إنه مزور."])
+def test_a_hedged_verdict_is_removed(text):
+    assert "more than a check" in check("A", text, "E1/R2")  # a real source does not excuse a verdict
+
+
+@pytest.mark.parametrize("text", [
+    "Ask for the original recording.", "This may refer to a different payment.", "Forwarded copies are likely to lose recording details.", "A clean result does not mean the file is genuine.",
+    "Check whether the voice is synthetic by asking for a known sample.", "The bank can confirm the account holder.", "اطلب النسخة الأصلية من التسجيل.",
+    "لا يعني ذلك أن الملف حقيقي.", "قد يساعد التسجيل الأصلي في الفحص.", "هذا ليس دليلاً على أنه مزيف."])
+def test_ordinary_advice_is_kept(text):
+    kept, removed = validate([{"kind": "A", "text": text, "cites": []}], ITEMS, "ماذا؟" if any("؀" <= c <= "ۿ" for c in text) else "What next?")
+    assert [k["text"] for k in kept] == [text], removed
